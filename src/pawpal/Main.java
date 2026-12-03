@@ -1,14 +1,20 @@
 package pawpal;
 
-import org.bson.Document;
-
 public class Main {
 
     public static void main(String[] args) {
 
-        MongoDBConnection.getDatabase()
-                .runCommand(new Document("ping", 1));
+        DogManager manager = new DogManager();
 
-        System.out.println("Konekcija sa MongoDB uspjesna!");
+        for (Dog dog : manager.getAllDogs()) {
+
+            System.out.println("Ime: " + dog.getName());
+            System.out.println("Dob: " + dog.getAge());
+            System.out.println("Pasmina: " + dog.getBreed());
+            System.out.println("Status: " + dog.getStatus());
+            System.out.println("Velicina: " + dog.getSize());
+
+            System.out.println("--------------------");
+        }
     }
 }
