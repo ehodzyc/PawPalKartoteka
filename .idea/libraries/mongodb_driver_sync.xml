@@ -1,0 +1,18 @@
+<component name="libraryTable">
+  <library name="mongodb.driver.sync" type="repository">
+    <properties maven-id="org.mongodb:mongodb-driver-sync:4.11.0" />
+    <CLASSES>
+      <root url="jar://$MAVEN_REPOSITORY$/org/mongodb/mongodb-driver-sync/4.11.0/mongodb-driver-sync-4.11.0.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/mongodb/bson/4.11.0/bson-4.11.0.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/mongodb/mongodb-driver-core/4.11.0/mongodb-driver-core-4.11.0.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/mongodb/bson-record-codec/4.11.0/bson-record-codec-4.11.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$MAVEN_REPOSITORY$/org/mongodb/mongodb-driver-sync/4.11.0/mongodb-driver-sync-4.11.0-sources.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/mongodb/bson/4.11.0/bson-4.11.0-sources.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/mongodb/mongodb-driver-core/4.11.0/mongodb-driver-core-4.11.0-sources.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/mongodb/bson-record-codec/4.11.0/bson-record-codec-4.11.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
