@@ -1,20 +1,17 @@
 package pawpal;
 
+import javax.swing.*;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        DogManager manager = new DogManager();
+        JFrame frame = new JFrame("PawPal Kartoteka");
 
-        for (Dog dog : manager.getAllDogs()) {
-
-            System.out.println("Ime: " + dog.getName());
-            System.out.println("Dob: " + dog.getAge());
-            System.out.println("Pasmina: " + dog.getBreed());
-            System.out.println("Status: " + dog.getStatus());
-            System.out.println("Velicina: " + dog.getSize());
-
-            System.out.println("--------------------");
-        }
+        frame.setContentPane(new PawPalForm().getMainPanel());
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(700, 550);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 }
