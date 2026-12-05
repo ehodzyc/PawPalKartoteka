@@ -10,7 +10,7 @@ public class Main {
 
         frame.setContentPane(new PawPalForm().getMainPanel());
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(700, 550);
+        frame.setSize(800, 650);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }

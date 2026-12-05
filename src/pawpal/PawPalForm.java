@@ -246,6 +246,8 @@ public class PawPalForm {
         }
 
         dogsTable.setModel(model);
+        dogsTable.setRowHeight(25);
+        dogsTable.getTableHeader().setReorderingAllowed(false);
         dogsTable.setDefaultEditor(Object.class, null);
         dogsTable.clearSelection();
     }
