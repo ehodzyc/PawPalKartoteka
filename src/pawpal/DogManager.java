@@ -8,6 +8,13 @@ import org.bson.types.ObjectId;
 import com.mongodb.client.model.Filters;
 import java.util.ArrayList;
 import com.mongodb.client.model.Updates;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.nio.file.StandardOpenOption;
+
 
 public class DogManager {
 
@@ -36,6 +43,8 @@ public class DogManager {
 
     public void addDog(Dog dog) {
         collection.insertOne(dog.toDocument());
+
+        logActivity("Upisan pas: " + dog.getName());
     }
 
     public ArrayList<Dog> getAllDogs() {
@@ -71,16 +80,92 @@ public class DogManager {
                 Filters.eq("_id", id),
                 dog.toDocument()
         );
+
+        logActivity("Azuriran pas: " + dog.getName()
+                + " | ID: " + id);
     }
     public void deleteDog(ObjectId id) {
         collection.deleteOne(
                 Filters.eq("_id", id)
         );
+
+        logActivity("Izbrisan pas | ID: " + id);
     }
     public void adoptDog(ObjectId id) {
         collection.updateOne(
                 Filters.eq("_id", id),
                 Updates.set("status", "Udomljen")
         );
+
+        logActivity("Udomljen pas | ID: " + id);
+    }
+
+    public void exportReport() throws IOException {
+
+        ArrayList<Dog> list = getAllDogs();
+
+        int shelter = 0;
+        int adopted = 0;
+        int treatment = 0;
+
+        int small = 0;
+        int medium = 0;
+        int large = 0;
+
+        for (Dog dog : list) {
+
+            if (dog.getStatus().equals("U skloništu")) {
+                shelter++;
+            } else if (dog.getStatus().equals("Udomljen")) {
+                adopted++;
+            } else if (dog.getStatus().equals("Na liječenju")) {
+                treatment++;
+            }
+
+            if (dog.getSize().equals("Mali")) {
+                small++;
+            } else if (dog.getSize().equals("Srednji")) {
+                medium++;
+            } else if (dog.getSize().equals("Veliki")) {
+                large++;
+            }
+        }
+
+        String report = "Ukupno pasa: " + list.size() + "\n"
+                + "U skloništu: " + shelter + "\n"
+                + "Udomljeni: " + adopted + "\n"
+                + "Na liječenju: " + treatment + "\n\n"
+                + "Po veličini:\n"
+                + "Mali: " + small + "\n"
+                + "Srednji: " + medium + "\n"
+                + "Veliki: " + large + "\n\n"
+                + "Kartoteka pasa:\n";
+
+        for (Dog dog : list) {
+            report += dog.getName() + " | "
+                    + dog.getAge() + " | "
+                    + dog.getBreed() + " | "
+                    + dog.getStatus() + " | "
+                    + dog.getSize() + "\n";
+        }
+
+        Files.writeString(Path.of("izvjestaj.txt"), report);
+    }
+    private void logActivity(String action) {
+        try {
+            String time = LocalDateTime.now().format(
+                    DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss")
+            );
+
+            Files.writeString(
+                    Path.of("aktivnosti.log"),
+                    time + " - " + action + "\n",
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND
+            );
+
+        } catch (IOException ex) {
+            System.out.println("Greska pri pisanju loga!");
+        }
     }
 }

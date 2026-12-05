@@ -3,6 +3,7 @@ package pawpal;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
+import java.io.IOException;
 
 public class PawPalForm {
 
@@ -17,6 +18,7 @@ public class PawPalForm {
     private JButton updateButton;
     private JButton deleteButton;
     private JButton adoptButton;
+    private JButton exportButton;
 
     private DogManager manager;
     private Dog selectedDog;
@@ -201,6 +203,20 @@ public class PawPalForm {
 
                 JOptionPane.showMessageDialog(null,
                         "Pas je uspjesno udomljen!");
+            }
+        });
+
+        exportButton.addActionListener(e -> {
+
+            try {
+                manager.exportReport();
+
+                JOptionPane.showMessageDialog(null,
+                        "Izvjestaj je uspjesno sacuvan!");
+
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(null,
+                        "Greska pri kreiranju izvjestaja!");
             }
         });
 
