@@ -4,8 +4,10 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
-
+import org.bson.types.ObjectId;
+import com.mongodb.client.model.Filters;
 import java.util.ArrayList;
+import com.mongodb.client.model.Updates;
 
 public class DogManager {
 
@@ -61,7 +63,24 @@ public class DogManager {
         }
 
         cursor.close();
-
         return list;
+    }
+
+    public void updateDog(ObjectId id, Dog dog) {
+        collection.replaceOne(
+                Filters.eq("_id", id),
+                dog.toDocument()
+        );
+    }
+    public void deleteDog(ObjectId id) {
+        collection.deleteOne(
+                Filters.eq("_id", id)
+        );
+    }
+    public void adoptDog(ObjectId id) {
+        collection.updateOne(
+                Filters.eq("_id", id),
+                Updates.set("status", "Udomljen")
+        );
     }
 }
